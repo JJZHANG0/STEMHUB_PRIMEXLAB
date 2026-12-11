@@ -39,7 +39,7 @@ export function planContent(plan, profile, report = false, image = IMAGES[plan.p
     profile.goal || '综合探索'
   ];
   const header = `<div class="${report ? 'report-hero' : 'preview-head'}">
-    <figure><img src="${esc(image)}" alt="${esc(project.title)}参考图"><figcaption>项目参考图</figcaption></figure>
+    <figure><img src="${esc(image)}" alt="${esc(project.title)}参考图"><figcaption>${esc(project.posterTitle ? project.imageKind : "项目参考图")}</figcaption></figure>
     <div><div class="eyebrow">${esc(project.id)}</div><h2>${esc(project.title)}</h2>
     <p class="plan-tags">${chips([plan.h + ' 小时', plan.route.name, purpose])}</p>
     <p class="project-question">${esc(project.question)}</p></div></div>

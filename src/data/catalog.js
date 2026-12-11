@@ -10,6 +10,11 @@ import V from "./projects/v.js";
 import W from "./projects/w.js";
 import DS from "./projects/ds.js";
 import N from "./projects/n.js";
+import posterDesign from "./projects/poster-design.js";
+import posterSystems from "./projects/poster-systems.js";
+import posterResearch from "./projects/poster-research.js";
+
+const posterProjects = [...posterDesign, ...posterSystems, ...posterResearch];
 
 export const PROJECTS = [
   ...E,
@@ -24,6 +29,7 @@ export const PROJECTS = [
   ...W,
   ...DS,
   ...N,
+  ...posterProjects,
 ];
 
 export const MAJORS = {
@@ -87,7 +93,8 @@ const files = {
   "stm-rig": "stm-rig.webp",
   "nba": "nba.webp",
   "colorimetry": "colorimetry.webp",
-  "automotive": "automotive.webp"
+  "automotive": "automotive.webp",
+  ...Object.fromEntries(posterProjects.map(({ image }) => [image, image + ".webp"]))
 };
 
 export const IMAGES = Object.fromEntries(

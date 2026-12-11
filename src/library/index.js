@@ -2,14 +2,16 @@ import { IMAGES, MAJORS, MAJOR_ORDER, PROJECTS } from "../data/catalog.js";
 import { $, esc, projectMap } from "../shared.js";
 import { detailMarkup, panelContent, tabs } from "./detail.js";
 
+const normalizeSearch = text => text.normalize("NFKC").toLocaleLowerCase().replace(/[‐‑–—]/g, "-");
+
 const searchableText = new Map(PROJECTS.map(project => [
   project.id,
-  [
-    project.id, project.title, ...project.majors.map(key => MAJORS[key]),
+  normalizeSearch([
+    project.id, project.title, project.posterTitle, ...project.majors.map(key => MAJORS[key]),
     ...project.tags, ...project.science, project.question, project.req,
     ...project.methods, ...Object.values(project.topics), project.setting,
     ...project.routes.map(route => [route.name, route.task].join(" ")),
-  ].join(" ").toLocaleLowerCase(),
+  ].join(" ")),
 ]));
 
 function populateSelect(element, entries) {
@@ -21,7 +23,7 @@ function visibleProjects() {
   const tag = $("tag").value;
   const method = $("method").value;
   const setting = $("setting").value;
-  const keywords = $("query").value.toLocaleLowerCase().trim().split(/[\s,，、]+/).filter(Boolean);
+  const keywords = normalizeSearch($("query").value).trim().split(/[\s,:、·]+/).filter(Boolean);
   const matches = PROJECTS.filter(project =>
     (!major || project.majors.includes(major))
     && (!tag || project.tags.includes(tag))

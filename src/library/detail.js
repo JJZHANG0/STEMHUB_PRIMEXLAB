@@ -53,6 +53,7 @@ function overview(project) {
     <div class="topic-tags">${chips([...project.tags, ...project.science])}</div>`)
     + section("可选研究方向", routes(project))
     + section("研究方法与成果", `<dl class="research-facts">
+      ${project.posterTitle ? `<dt>海报题名</dt><dd>${esc(project.posterTitle)}</dd>` : ""}
       <dt>研究方法</dt><dd>${esc(project.methods.join("、"))}</dd>
       <dt>可规划成果</dt><dd>${esc(project.outcomes.join("、"))}</dd>
       <dt>验收参考</dt><dd>${esc(project.check)}</dd></dl>`)
@@ -94,7 +95,7 @@ export function detailMarkup(project, tab) {
       </div>
       <button type="button" class="file-image" data-action="zoom" aria-label="放大${esc(project.title)}参考图">
         <img src="${IMAGES[project.image]}" alt="${esc(project.title)}参考示意图">
-        <span class="image-note">项目参考图</span><span class="image-zoom" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-zoom"></use></svg></span>
+        <span class="image-note">${esc(project.posterTitle ? project.imageKind : "项目参考图")}</span><span class="image-zoom" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-zoom"></use></svg></span>
       </button>
     </header>
     <dl class="file-specs">
