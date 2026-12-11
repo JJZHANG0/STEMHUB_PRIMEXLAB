@@ -9,10 +9,22 @@
   <link rel="icon" href="./assets/brand/mark.png">
   <link rel="stylesheet" href="./src/styles/app.css">
   <link rel="stylesheet" href="./src/library/library.css">
+  <link rel="stylesheet" href="./src/planner/workspace.css">
   <link rel="stylesheet" href="./src/planner/preview.css">
+  <link rel="stylesheet" href="./src/controls/select.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-catalog" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m4-12h4m-4 5h4"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5m-10 4h7m-7 4h5"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 8h6m4 0h8M3 16h10m4 0h4"/><circle cx="11" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 12 6-6 6 6m-6-6v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+  </svg>
   <a class="skip-link" href="#content">跳到主要内容</a>
   <header class="masthead">
     <div class="frame masthead-inner">
@@ -21,9 +33,9 @@
         <b>STEMHUB</b><span class="brand-divider"></span><span class="lab-name">PRIME X LAB</span>
       </a>
       <nav aria-label="主导航" class="nav">
-        <button type="button" data-view="library" class="active" aria-current="page">项目库</button>
-        <button type="button" data-view="customize" id="customNav" disabled title="选择项目后可定制教学方案">教学方案</button>
-        <button type="button" data-view="guide">使用指南</button>
+        <button type="button" data-view="library" class="active" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-catalog"></use></svg><span>项目库</span></button>
+        <button type="button" data-view="customize" id="customNav" disabled title="选择项目后可定制教学方案"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plan"></use></svg><span>教学方案</span></button>
+        <button type="button" data-view="guide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-guide"></use></svg><span>使用指南</span></button>
       </nav>
     </div>
   </header>
@@ -46,17 +58,24 @@
         </button>
       </section>
       <section class="tools" aria-label="项目筛选">
-        <div class="tool-heading"><h2>项目检索</h2><div class="tool-actions"><button class="text-btn" type="button" id="reset">重置条件</button><button type="button" id="toggleFilters" aria-expanded="false" aria-controls="filters">展开筛选</button></div></div>
+        <div class="tool-heading">
+          <h2>项目检索</h2>
+          <div class="tool-actions">
+            <button class="text-btn" type="button" id="reset"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reset"></use></svg>重置条件</button>
+            <button type="button" id="toggleFilters" aria-expanded="false" aria-controls="filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg><span>展开筛选</span></button>
+          </div>
+        </div>
         <form id="filters" autocomplete="off">
           <div class="searchbox">
             <label for="query">关键词</label>
-            <div class="search-inner"><span class="search-icon" aria-hidden="true"></span><input type="search" id="query" placeholder="搜索项目名称、技术或编号"><button type="button" id="clearQuery" aria-label="清空搜索">×</button></div>
+            <div class="search-inner"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-zoom"></use></svg><input type="search" id="query" placeholder="搜索项目名称、技术或编号"><button type="button" id="clearQuery" aria-label="清空搜索"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div>
           </div>
           <label class="field"><span>专业方向</span><select id="major"><option value="">全部专业</option></select></label>
           <label class="field"><span>技术与知识</span><select id="tag"><option value="">全部技术</option></select></label>
           <label class="field"><span>研究方法</span><select id="method"><option value="">全部方法</option></select></label>
           <label class="field"><span>实施条件</span><select id="setting"><option value="">全部条件</option><option>可全程线上学习</option><option>普通教室（基础器材）</option><option>需要专用设备或软件</option><option>需要专业实验室</option></select></label>
         </form>
+        <div id="activeFilters" class="active-filters" role="group" aria-label="已选条件" hidden></div>
       </section>
       <div class="workspace">
         <section class="catalog" aria-label="项目索引">
@@ -64,7 +83,7 @@
             <select id="sort" aria-label="排序"><option value="match">专业匹配</option><option value="id">编号顺序</option></select>
           </div>
           <div class="catalog-list" id="list" tabindex="0" aria-label="筛选结果"></div>
-          <div class="catalog-foot"><a href="#filters">调整筛选</a><button id="showTop" type="button">回到列表顶部 ↑</button></div>
+          <div class="catalog-foot"><a href="#filters">调整筛选</a><button id="showTop" type="button">列表顶部<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg></button></div>
         </section>
         <section class="detail" id="detail" aria-label="项目档案"></section>
       </div>
@@ -73,6 +92,6 @@
     <!-- include:guide -->
   </div>
   <footer class="footer frame"><strong>STEMHUB</strong><span>融合教育创新中心</span><span class="foot-end">PRIME X LAB</span></footer>
-  <dialog id="lightbox" class="lightbox" aria-label="项目参考图"><button id="closeImage" type="button">关闭 ×</button><img id="fullImage" alt="项目参考效果图"></dialog>
+  <dialog id="lightbox" class="lightbox" aria-label="项目参考图"><button id="closeImage" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>关闭</button><img id="fullImage" alt="项目参考效果图"></dialog>
 </body>
 </html>

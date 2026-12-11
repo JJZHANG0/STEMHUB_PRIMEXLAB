@@ -3,6 +3,8 @@ import { chips, esc, rangeText, section } from "../shared.js";
 import { codingLabel, codingNeed, curriculumTable } from "../planner/curriculum.js";
 import { requirements } from "./requirements.js";
 
+const nextIcon = '<svg class="icon next-icon" focusable="false" aria-hidden="true"><use href="#i-up"></use></svg>';
+
 export const tabs = [
   ["overview", "项目概览"],
   ["tasks", "任务与成果"],
@@ -27,11 +29,11 @@ function tiers(project) {
   const labels = ["核心任务", "进阶任务", "拓展任务"];
   return `<div class="research-tiers">${project.tiers.map((tier, index) =>
     `<article class="research-tier">
-      <div class="tier-duration"><strong>${esc(tier.h)}</strong> 小时</div>
-      <h4>${labels[index]}</h4>
+      <header class="tier-header"><h4>${labels[index]}</h4>
+        <span class="tier-duration"><strong>${esc(tier.h)}</strong> 小时</span></header>
       <ul>${tier.tasks.split("；").map(task => `<li>${esc(task)}</li>`).join("")}</ul>
-      <p><b>可规划成果</b>${esc(tier.deliver)}</p>
-      <button type="button" class="tier-select" data-configure="${tier.h}">按 ${tier.h} 小时定制 <span aria-hidden="true">↗</span></button>
+      <p class="tier-deliver"><b>可规划成果</b>${esc(tier.deliver)}</p>
+      <button type="button" class="tier-select" data-configure="${tier.h}">按 ${tier.h} 小时定制 ${nextIcon}</button>
     </article>`
   ).join("")}</div><p class="muted">定制时根据学生背景、设备条件与学习目标选择任务。实际进度和成果由导师与学生共同确认。</p>`;
 }
@@ -40,9 +42,9 @@ function codingTable(project) {
   const rows = project.tiers.map(({ h }) => {
     const level = codingNeed(project, h);
     const experience = level ? codingLabel(level) : "无需已有编程经历";
-    return `<tr><td>${h} 小时</td><td>${esc(experience)}</td></tr>`;
+    return `<tr><th scope="row">${h} 小时</th><td>${esc(experience)}</td></tr>`;
   });
-  return `<table class="tbl"><thead><tr><th>辅导时数</th><th>建议编程经历</th></tr></thead>
+  return `<table class="tbl"><thead><tr><th scope="col">辅导时数</th><th scope="col">建议编程经历</th></tr></thead>
     <tbody>${rows.join("")}</tbody></table><p class="muted">定制阶段按学生实际编程经历调整任务和入门时长。</p>`;
 }
 
@@ -88,11 +90,11 @@ export function detailMarkup(project, tab) {
         <div class="file-id"><b>${esc(project.id)}</b><span>${esc(project.methods[0])}</span></div>
         <h2>${esc(project.title)}</h2>
         <p class="file-majors">${esc(majors)}</p>
-        <button class="file-configure" type="button" data-configure="36">定制教学方案 <span aria-hidden="true">↗</span></button>
+        <button class="file-configure" type="button" data-configure="36">定制教学方案 ${nextIcon}</button>
       </div>
       <button type="button" class="file-image" data-action="zoom" aria-label="放大${esc(project.title)}参考图">
         <img src="${IMAGES[project.image]}" alt="${esc(project.title)}参考示意图">
-        <span class="image-note">项目参考图</span><span class="image-zoom" aria-hidden="true">⤢</span>
+        <span class="image-note">项目参考图</span><span class="image-zoom" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-zoom"></use></svg></span>
       </button>
     </header>
     <dl class="file-specs">

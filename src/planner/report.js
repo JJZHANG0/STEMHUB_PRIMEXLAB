@@ -3,7 +3,8 @@ import { $, esc } from '../shared.js';
 import { planContent } from './content.js';
 
 const logoUrl = new URL('../../assets/brand/stemhub.png', import.meta.url);
-const styleUrl = new URL('./report.css', import.meta.url);
+const documentStyle = new URL('./preview.css', import.meta.url);
+const printStyle = new URL('./report.css', import.meta.url);
 
 async function fetchAsset(url) {
   const response = await fetch(url);
@@ -23,24 +24,26 @@ async function inlineImage(url) {
 }
 
 export async function makeReport(plan, profile) {
-  const [logo, image, css] = await Promise.all([
+  const [logo, image, documentCss, reportCss] = await Promise.all([
     inlineImage(logoUrl),
     inlineImage(IMAGES[plan.p.image]),
-    fetchAsset(styleUrl).then(response => response.text())
+    fetchAsset(documentStyle).then(response => response.text()),
+    fetchAsset(printStyle).then(response => response.text())
   ]);
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(plan.p.title)} · ${plan.h} 小时教学方案 · STEMHUB</title>
-  <style>${css}</style>
+  <style>${documentCss}
+${reportCss}</style>
 </head>
 <body>
   <nav class="report-top"><strong>STEMHUB 工程项目咨询</strong><button onclick="window.print()">打印 / 保存 PDF</button></nav>
   <main class="sheet">
     <header class="report-head"><img src="${logo}" alt=""><div>STEMHUB 融合教育创新中心<br><small>PRIME X LAB</small></div></header>
     <h1>个性化工程项目教学方案</h1>
-    <article>${planContent(plan, profile, true, image)}</article>
+    <article class="plan-document">${planContent(plan, profile, true, image)}</article>
     <footer>STEMHUB 融合教育创新中心 · 工程项目咨询方案<br>开题前由导师及教研复核项目范围、辅导安排及实验条件。</footer>
   </main>
 </body>

@@ -9,7 +9,7 @@ function knowledgeTable(plan, profile) {
   const rows = plan.k.map(item =>
     `<tr><td><b>${esc(item.subject)}</b></td><td>${esc(item.topic)}</td><td>${esc(item.course)}</td></tr>`
   );
-  return `<div style="overflow:auto"><table class="tbl">
+  return `<div class="table-frame" role="region" aria-label="优先知识体系" tabindex="0"><table class="tbl">
     <thead><tr><th>优先学科</th><th>本方案知识点</th><th>${esc(profile.curriculum || '课程体系衔接')}</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table></div>
     <p class="muted">导师会结合学生的课程进度、目标专业和可用时间，确认本次优先学习的知识点。</p>`;
@@ -17,10 +17,12 @@ function knowledgeTable(plan, profile) {
 
 function scheduleTable(plan) {
   const rows = plan.stages.map(stage =>
-    `<tr><td>${stage.n}h</td><td><b>${esc(stage.name)}</b></td><td>${esc(stage.task)}</td><td>${esc(stage.out)}</td></tr>`
+    `<tr><td>${stage.n} h</td><th scope="row">${esc(stage.name)}</th>
+      <td><span class="cell-label" aria-hidden="true">学生任务与知识学习</span>${esc(stage.task)}</td>
+      <td><span class="cell-label" aria-hidden="true">阶段成果与记录</span>${esc(stage.out)}</td></tr>`
   );
   const total = plan.stages.reduce((hours, stage) => hours + stage.n, 0);
-  return `<div style="overflow:auto"><table class="tbl plan-tbl">
+  return `<div class="table-frame schedule-frame"><table class="tbl plan-tbl" role="table" aria-label="教学阶段与课时安排">
     <thead><tr><th>时数</th><th>教学阶段</th><th>学生任务与知识学习</th><th>阶段成果与记录</th></tr></thead>
     <tbody>${rows.join('')}</tbody><tfoot><tr><th colspan="4">累计辅导时数　${total} 小时</th></tr></tfoot>
     </table></div><p class="muted">导师根据实际进度选取扩展任务，记录已完成的成果及待解决的问题。</p>`;
@@ -37,12 +39,12 @@ export function planContent(plan, profile, report = false, image = IMAGES[plan.p
     profile.goal || '综合探索'
   ];
   const header = `<div class="${report ? 'report-hero' : 'preview-head'}">
-    <img src="${esc(image)}" alt="${esc(project.title)}参考图">
+    <figure><img src="${esc(image)}" alt="${esc(project.title)}参考图"><figcaption>项目参考图</figcaption></figure>
     <div><div class="eyebrow">${esc(project.id)}</div><h2>${esc(project.title)}</h2>
-    <p>${chips([plan.h + ' 小时', plan.route.name, purpose], 'blue')}</p>
-    <p>${esc(project.question)}</p><p class="muted">项目参考图</p></div></div>
+    <p class="plan-tags">${chips([plan.h + ' 小时', plan.route.name, purpose])}</p>
+    <p class="project-question">${esc(project.question)}</p></div></div>
     <div class="profile-strip"><b>${esc(profile.student || '学生咨询方案')}</b> ${esc(profile.schools)}
-    <br>${esc(context.join(' · '))}<br>编程经历：${esc(codingLabel(profile.coding))}</div>`;
+    <p>${esc(context.join(' · '))}</p><p>编程经历：${esc(codingLabel(profile.coding))}</p></div>`;
   const warnings = plan.warn.length
     ? `<div class="warning"><b>开题前需确认</b><ul>${plan.warn.map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>`
     : '';

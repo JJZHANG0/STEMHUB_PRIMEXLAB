@@ -38,11 +38,11 @@ function visibleProjects() {
 
 function listItem(project, active, chosen) {
   const majors = project.majors.slice(0, 2).map(key => MAJORS[key]).join(" / ");
-  const status = chosen === project.id ? " · 当前定制" : "";
+  const status = chosen === project.id ? '<span class="card-status">当前定制</span>' : "";
   return `<button type="button" class="project-card${project.id === active ? " selected" : ""}"
     data-project="${project.id}" aria-label="查看${esc(project.title)}" aria-pressed="${project.id === active}">
     <img src="${IMAGES[project.image]}" alt="" width="60" height="60" loading="lazy">
-    <span class="card-copy"><span class="card-id">${project.id}${status}</span>
+    <span class="card-copy"><span class="card-meta"><span class="card-id">${project.id}</span>${status}</span>
       <strong>${esc(project.title)}</strong><span class="card-subject">${esc(majors)}</span></span>
   </button>`;
 }

@@ -59,7 +59,16 @@ export function initPlanner({ navigate }) {
     render();
   });
   $('backToLibrary').addEventListener('click', () => navigate('library'));
-  $('editCurrentPlan').addEventListener('click', () => $('planMajor').focus());
+  $('editCurrentPlan').addEventListener('click', () => {
+    ($('planMajor-trigger') || $('planMajor')).focus();
+  });
+  $('plannerJumps').addEventListener('click', event => {
+    const button = event.target.closest('[data-plan-jump]');
+    if (!button) return;
+    const panel = $(button.dataset.planJump);
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'start' });
+  });
   for (const [button, action] of [['previewReport', 'preview'], ['printReport', 'print'], ['downloadReport', 'download']]) {
     $(button).addEventListener('click', () => {
       if (!project) return;

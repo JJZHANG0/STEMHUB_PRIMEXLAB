@@ -1,0 +1,162 @@
+.select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid var(--field-line, #b9c1b8);
+  border-radius: var(--field-radius, 8px);
+  background: var(--surface, #fffefa);
+  color: var(--ink);
+  font: 500 14px/1.5 var(--sans);
+  text-align: start;
+  transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+.select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-trigger::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: -3px 2px 0 0;
+  border: solid var(--muted);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  .select-trigger:hover:enabled { border-color: #73877c; background-color: #fafbf6; }
+}
+.select-trigger:active:enabled { background-color: #eff3eb; }
+.select-trigger[aria-expanded="true"], .select-trigger:focus-visible {
+  border-color: #506f5e;
+  box-shadow: 0 0 0 3px #385d491c;
+}
+.select-trigger[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+  border-color: #385b49;
+}
+.select-trigger:disabled { background-color: var(--soft); color: var(--muted); cursor: default; }
+#sort-trigger {
+  width: auto;
+  max-width: 62%;
+  min-height: 40px;
+  font-size: 13px;
+  padding: 7px 11px;
+}
+
+.select-panel {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #bdc7bb;
+  border-radius: 10px;
+  background: var(--surface, #fffefa);
+  box-shadow: 0 12px 32px -10px #253a2a40, 0 2px 6px #253a2a12;
+  color: var(--ink);
+  font: 400 14px/1.55 var(--sans);
+}
+.select-list {
+  padding: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b5c2b3 transparent;
+}
+.select-list:focus { outline: none; }
+.select-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 34px 8px 11px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  user-select: none;
+  cursor: pointer;
+}
+.select-option.is-active {
+  background: #eef1ea;
+  box-shadow: inset 2px 0 #647d68;
+}
+@media (hover: hover) {
+  .select-option:hover { background-color: #f0f2eb; }
+}
+.select-option[aria-selected="true"] {
+  color: #68412e;
+  font-weight: 650;
+  background: #f6eee5;
+}
+.select-option[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 6px;
+  height: 11px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-62%) rotate(45deg);
+}
+.select-option[aria-disabled="true"] { color: var(--muted); opacity: .65; cursor: default; }
+.select-empty { padding: 14px 16px 18px; text-align: center; font-size: 13px; color: var(--muted); }
+.select-searchbox {
+  position: relative;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.select-searchbox::before, .select-searchbox::after {
+  content: '';
+  position: absolute;
+  color: #66776b;
+  pointer-events: none;
+}
+.select-searchbox::before {
+  top: calc(50% - 7px);
+  left: 20px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.select-searchbox::after {
+  top: calc(50% + 4px);
+  left: 29px;
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.select-searchbox input.select-search {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px 7px 33px;
+  border: 1px solid #cad3c7;
+  border-radius: 6px;
+  background: #f4f6ee;
+  font-size: 14px;
+}
+.select-searchbox input.select-search:focus {
+  outline: 1px solid #60806d;
+  outline-offset: -1px;
+}
+@media (pointer: coarse) {
+  .select-option, #sort-trigger, .select-searchbox input.select-search { min-height: 44px; }
+  .select-searchbox input.select-search { font-size: 16px; }
+}
+@media (forced-colors: active) {
+  .select-option.is-active { outline: 2px solid Highlight; outline-offset: -2px; }
+  .select-option[aria-selected="true"]::after { border-color: Highlight; }
+}

@@ -33,7 +33,7 @@ function fallbackName(profile, project) {
 
 function renderRecords() {
   const ordered = [...records].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-  $('savedCount').textContent = '（' + ordered.length + '）';
+  $('savedCount').textContent = ordered.length + ' 条';
   $('savedPlanList').innerHTML = ordered.map(record => {
     const project = projectMap.get(record.projectId);
     const current = record.id === selectedId;
@@ -49,7 +49,7 @@ function renderRecords() {
         <button type="button" data-record-action="delete" data-record-id="${esc(record.id)}">删除</button>
       </div>
     </article>`;
-  }).join('') || '<div class="no-selection">尚无保存的方案。</div>';
+  }).join('') || '<div class="no-selection">尚无保存的方案</div>';
 }
 
 export function resetRecord() {

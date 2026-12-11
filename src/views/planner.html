@@ -1,157 +1,158 @@
 <main id="customize" class="customize hidden">
   <header class="view-heading">
-    <p class="kicker" lang="en">TEACHING PLAN</p>
-    <h1>教学方案</h1>
+    <div><p class="kicker" lang="en">TEACHING PLAN</p><h1>教学方案</h1></div>
+    <button class="soft" id="backToLibrary" type="button">← 返回项目库</button>
   </header>
-  <aside class="panel custom-controls">
-    <button class="soft small" id="backToLibrary" type="button">← 返回项目库</button>
-    <h3>当前定制项目</h3>
+  <nav class="planner-jumps" id="plannerJumps" aria-label="教学方案页内导航">
+    <button type="button" data-plan-jump="customForm">填写条件</button>
+    <button type="button" data-plan-jump="recordPanel">保存记录</button>
+    <button type="button" data-plan-jump="previewPanel">查看预览</button>
+  </nav>
+  <aside class="panel custom-controls" aria-label="定制条件">
+    <h2 class="project-label">当前课题</h2>
     <div id="chosenProject" class="custom-project"></div>
-    <form id="customForm" autocomplete="off">
-      <h3>申请方向与学生背景</h3>
-      <label class="field">
-        <span>目标大学专业</span>
-        <select id="planMajor">
-          <option value="">尚未确定</option>
-        </select>
-      </label>
-      <div class="field">
-        <span>申请国家 / 地区（可多选）</span>
-        <div class="region-options">
-          <label>
-            <input type="checkbox" name="region" value="英国"> 英国（UCAS / 牛津 / 剑桥）</label>
-          <label>
-            <input type="checkbox" name="region" value="香港"> 香港</label>
-          <label>
-            <input type="checkbox" name="region" value="新加坡"> 新加坡（NUS / NTU）</label>
-          <label>
-            <input type="checkbox" name="region" value="美国"> 美国（Common App）</label>
-          <label>
-            <input type="checkbox" name="region" value="其他"> 其他</label>
+    <form id="customForm" autocomplete="off" tabindex="-1" aria-label="定制条件">
+      <fieldset class="form-group">
+        <legend>申请方向与学生背景</legend>
+        <label class="field">
+          <span>目标大学专业</span>
+          <select id="planMajor">
+            <option value="">尚未确定</option>
+          </select>
+        </label>
+        <fieldset class="region-field"><legend>申请国家 / 地区 <small>可多选</small></legend>
+          <div class="region-options">
+            <label>
+              <input type="checkbox" name="region" value="英国"><span>英国<small>UCAS / 牛津 / 剑桥</small></span></label>
+            <label>
+              <input type="checkbox" name="region" value="香港"><span>香港</span></label>
+            <label>
+              <input type="checkbox" name="region" value="新加坡"><span>新加坡<small>NUS / NTU</small></span></label>
+            <label>
+              <input type="checkbox" name="region" value="美国"><span>美国<small>Common App</small></span></label>
+            <label>
+              <input type="checkbox" name="region" value="其他"><span>其他</span></label>
+          </div>
+        </fieldset>
+        <div class="half">
+          <label class="field">
+            <span>学生称呼（可选）</span>
+            <input id="studentName" placeholder="如：李同学">
+          </label>
+          <label class="field">
+            <span>目标院校（可选）</span>
+            <input id="schools" placeholder="如：Cambridge">
+          </label>
         </div>
-        <small class="muted">可同时选择多个地区；核心工程任务共用，申请表达与证据准备按地区分别调整。</small>
-      </div>
-      <div class="half">
         <label class="field">
-          <span>学生称呼（可选）</span>
-          <input id="studentName" placeholder="如：李同学">
+          <span>当前课程体系</span>
+          <select id="curriculum">
+            <option value="">未指定</option>
+            <option>A-Level</option>
+            <option>IB DP</option>
+            <option>AP / 美高</option>
+            <option>IGCSE / GCSE</option>
+            <option>HKDSE</option>
+            <option>中国普通高中</option>
+            <option>大学本科</option>
+            <option>其他</option>
+          </select>
         </label>
         <label class="field">
-          <span>目标院校（可选）</span>
-          <input id="schools" placeholder="如：Cambridge">
+          <span>当前年级</span>
+          <select id="grade">
+            <option value="">尚未确定</option>
+            <option value="6">G6及以下</option>
+            <option value="7">G7</option>
+            <option value="8">G8</option>
+            <option value="9">G9</option>
+            <option value="10">G10</option>
+            <option value="11">G11</option>
+            <option value="12">G12</option>
+            <option value="13">大学低年级</option>
+          </select>
         </label>
-      </div>
-      <label class="field">
-        <span>当前课程体系</span>
-        <select id="curriculum">
-          <option value="">未指定</option>
-          <option>A-Level</option>
-          <option>IB DP</option>
-          <option>AP / 美高</option>
-          <option>IGCSE / GCSE</option>
-          <option>HKDSE</option>
-          <option>中国普通高中</option>
-          <option>大学本科</option>
-          <option>其他</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>当前年级</span>
-        <select id="grade">
-          <option value="">尚未确定</option>
-          <option value="6">G6及以下</option>
-          <option value="7">G7</option>
-          <option value="8">G8</option>
-          <option value="9">G9</option>
-          <option value="10">G10</option>
-          <option value="11">G11</option>
-          <option value="12">G12</option>
-          <option value="13">大学低年级</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>已有编程经验（学生口述）</span>
-        <select id="coding">
-          <option value="-1">尚未了解 / 不确定</option>
-          <option value="0">没有编程经验</option>
-          <option value="1">会图形化编程（如 Scratch）</option>
-          <option value="2">会基础 Python / C / C++ 等</option>
-          <option value="3">独立做过编程项目</option>
-          <option value="4">学过算法与数据结构</option>
-          <option value="5">做过深入算法研究或优化</option>
-        </select>
-      </label>
-      <h3 class="subline">教学内容与成果定制</h3>
-      <label class="field">
-        <span>计划辅导时间（单项目）</span>
-        <select id="hours">
-          <option value="24">24 小时</option>
-          <option value="36" selected>36 小时</option>
-          <option value="48">48 小时</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>主要学习目标</span>
-        <select id="goal">
-          <option value="">综合探索</option>
-          <option>工程作品</option>
-          <option>学术研究与报告</option>
-          <option>算法与软件</option>
-          <option>实验与数据</option>
-          <option>面试与文书证据</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>项目成果用途</span>
-        <select id="purpose">
-          <option value="general">常规工程实践 / 作品集</option>
-          <option value="epq">EPQ 独立研究项目</option>
-          <option value="competition">学科 / 工程竞赛备赛</option>
-        </select>
-        <small class="muted">不同用途将采用不同的任务安排、项目文档和验收标准。</small>
-      </label>
-      <label class="field">
-        <span>项目任务侧重点</span>
-        <select id="route">
-          <option value="auto">自动匹配（推荐）</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>其他需求 / 场地限制（可选）</span>
-        <textarea id="studentNotes" rows="3" placeholder="如仅能线上、希望重点做仿真、申请截止时间等"></textarea>
-      </label>
+        <label class="field">
+          <span>已有编程经验（学生口述）</span>
+          <select id="coding">
+            <option value="-1">尚未了解 / 不确定</option>
+            <option value="0">没有编程经验</option>
+            <option value="1">会图形化编程（如 Scratch）</option>
+            <option value="2">会基础 Python / C / C++ 等</option>
+            <option value="3">独立做过编程项目</option>
+            <option value="4">学过算法与数据结构</option>
+            <option value="5">做过深入算法研究或优化</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="form-group">
+        <legend>教学安排与成果</legend>
+        <label class="field">
+          <span>计划辅导时间（单项目）</span>
+          <select id="hours">
+            <option value="24">24 小时</option>
+            <option value="36" selected>36 小时</option>
+            <option value="48">48 小时</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>主要学习目标</span>
+          <select id="goal">
+            <option value="">综合探索</option>
+            <option>工程作品</option>
+            <option>学术研究与报告</option>
+            <option>算法与软件</option>
+            <option>实验与数据</option>
+            <option>面试与文书证据</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>项目成果用途</span>
+          <select id="purpose">
+            <option value="general">常规工程实践 / 作品集</option>
+            <option value="epq">EPQ 独立研究项目</option>
+            <option value="competition">学科 / 工程竞赛备赛</option>
+          </select>
+          <small class="muted">不同用途将采用不同的任务安排、项目文档和验收标准。</small>
+        </label>
+        <label class="field">
+          <span>项目任务侧重点</span>
+          <select id="route">
+            <option value="auto">自动匹配（推荐）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>其他需求 / 场地限制（可选）</span>
+          <textarea id="studentNotes" rows="3" placeholder="如仅能线上、希望重点做仿真、申请截止时间等"></textarea>
+        </label>
+      </fieldset>
       <p class="filter-note">修改选项后，方案预览会同步更新。开题前请与导师确认任务范围和设备安排。</p>
     </form>
-    <div class="saved-plans">
-      <div class="saved-head">
-        <b>方案记录管理 <small id="savedCount">（0）</small>
-        </b>
-        <div class="saved-actions">
-          <button class="primary small" id="savePlan" type="button">保存当前方案</button>
-          <button class="soft small" id="savePlanAsNew" type="button">另存为新方案</button>
-        </div>
+    <section id="recordPanel" class="saved-plans" aria-labelledby="recordHeading" tabindex="-1">
+      <div class="saved-head"><h2 id="recordHeading">本机方案记录</h2><small id="savedCount">0</small></div>
+      <label class="field" for="recordName"><span>方案名称</span>
+        <input id="recordName" placeholder="例如：李同学 · 物理 · 36 小时">
+      </label>
+      <div class="saved-actions">
+        <button class="primary" id="savePlan" type="button">保存当前方案</button>
+        <button class="soft" id="savePlanAsNew" type="button">另存为新方案</button>
       </div>
-      <input id="recordName" class="saved-name" placeholder="方案名称，例如：李同学｜STM｜英国物理｜36小时" aria-label="方案名称">
-      <div class="saved-list" id="savedPlanList">
-        <div class="no-selection">尚无保存的方案</div>
-      </div>
-      <p class="edit-hint" id="recordStatus" role="status">方案保存在当前浏览器中，可保存多名学生和多个项目。</p>
-      <p class="saved-note">记录仅存于当前浏览器。换设备前请先导出。</p>
-    </div>
+      <p class="edit-hint" id="recordStatus" role="status"></p>
+      <div class="saved-list" id="savedPlanList"></div>
+      <p class="saved-note">记录仅存于当前浏览器，换设备前请先导出。</p>
+    </section>
   </aside>
-  <section class="panel preview-panel" id="previewPanel">
+  <section class="panel preview-panel" id="previewPanel" aria-labelledby="previewHeading" tabindex="-1">
     <div class="preview-top">
-      <div>
-        <h2>个性化教学方案预览</h2>
-      </div>
+      <h2 id="previewHeading">方案预览</h2>
       <div class="export-actions">
-        <button id="editCurrentPlan" class="soft" type="button">修改当前方案</button>
-        <button id="previewReport" class="soft" type="button">独立方案预览</button>
+        <button id="editCurrentPlan" class="soft" type="button">编辑条件</button>
+        <button id="previewReport" class="soft" type="button">独立预览</button>
         <button id="downloadReport" type="button">下载 HTML</button>
         <button id="printReport" class="primary" type="button">导出 PDF</button>
       </div>
     </div>
     <p id="exportStatus" class="export-status" role="status"></p>
-    <div id="planPreview"></div>
+    <div id="planPreview" class="plan-document"></div>
   </section>
 </main>

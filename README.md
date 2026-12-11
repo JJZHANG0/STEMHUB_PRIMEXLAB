@@ -18,6 +18,7 @@ npm run dev
 | --- | --- |
 | `index.html`、`src/views/` | 页面框架、教学方案表单及咨询指南 |
 | `src/data/` | 按项目系列组织的课题、专业及图片索引 |
+| `src/controls/` | 共用下拉控件、可搜索选项与键盘交互 |
 | `src/library/` | 筛选、排序、项目详情和实施要求 |
 | `src/planner/` | 学生资料、教学任务、成果规划、浏览器记录及离线报告 |
 | `src/styles/`、`assets/` | 全站样式、品牌图和课题参考图 |
