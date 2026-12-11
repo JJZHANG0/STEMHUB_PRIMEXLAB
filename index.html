@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="浏览 STEMHUB 工程科研项目，按专业、技术和实施条件筛选课题，制定个性化教学方案。">
+  <title>工程项目库 · STEMHUB PRIME X LAB</title>
+  <link rel="icon" href="./assets/brand/mark.png">
+  <link rel="stylesheet" href="./src/styles/app.css">
+  <link rel="stylesheet" href="./src/library/library.css">
+  <link rel="stylesheet" href="./src/planner/preview.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到主要内容</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a href="#library" class="brand" aria-label="STEMHUB 项目库首页">
+        <img src="./assets/brand/mark.png" width="46" height="25" alt="">
+        <b>STEMHUB</b><span class="brand-divider"></span><span class="lab-name">PRIME X LAB</span>
+      </a>
+      <nav aria-label="主导航" class="nav">
+        <button type="button" data-view="library" class="active" aria-current="page">项目库</button>
+        <button type="button" data-view="customize" id="customNav" disabled title="选择项目后可定制教学方案">教学方案</button>
+        <button type="button" data-view="guide">使用指南</button>
+      </nav>
+    </div>
+  </header>
+  <div id="content" class="frame" tabindex="-1">
+    <main id="library">
+      <section class="cover" aria-labelledby="catalog-title">
+        <div class="cover-copy">
+          <p class="kicker" lang="en">ENGINEERING PROJECT CATALOG</p>
+          <h1 id="catalog-title">工程项目库</h1>
+          <p class="intro">从专业方向和实验条件出发，为学生选择合适的工程课题。</p>
+          <dl class="metrics">
+            <div><dt>工程课题</dt><dd id="totalMetric">73</dd></div>
+            <div><dt>专业方向</dt><dd id="majorMetric">21</dd></div>
+            <div><dt>单项目课时</dt><dd>24<span>–</span>48</dd></div>
+          </dl>
+        </div>
+        <button type="button" id="featuredProject" class="cover-figure" aria-label="查看 P02 四足机器人表面缺陷巡检">
+          <img src="./assets/projects/quadruped.webp" alt="学生在实验台旁观察四足机器人" fetchpriority="high">
+          <span class="figure-caption"><span><b>P02</b>四足机器人表面缺陷巡检</span><span aria-hidden="true">↗</span></span>
+        </button>
+      </section>
+      <section class="tools" aria-label="项目筛选">
+        <div class="tool-heading"><h2>项目检索</h2><div class="tool-actions"><button class="text-btn" type="button" id="reset">重置条件</button><button type="button" id="toggleFilters" aria-expanded="false" aria-controls="filters">展开筛选</button></div></div>
+        <form id="filters" autocomplete="off">
+          <div class="searchbox">
+            <label for="query">关键词</label>
+            <div class="search-inner"><span class="search-icon" aria-hidden="true"></span><input type="search" id="query" placeholder="搜索项目名称、技术或编号"><button type="button" id="clearQuery" aria-label="清空搜索">×</button></div>
+          </div>
+          <label class="field"><span>专业方向</span><select id="major"><option value="">全部专业</option></select></label>
+          <label class="field"><span>技术与知识</span><select id="tag"><option value="">全部技术</option></select></label>
+          <label class="field"><span>研究方法</span><select id="method"><option value="">全部方法</option></select></label>
+          <label class="field"><span>实施条件</span><select id="setting"><option value="">全部条件</option><option>可全程线上学习</option><option>普通教室（基础器材）</option><option>需要专用设备或软件</option><option>需要专业实验室</option></select></label>
+        </form>
+      </section>
+      <div class="workspace">
+        <section class="catalog" aria-label="项目索引">
+          <div class="catalog-head"><h2>项目索引 <span class="result-count" aria-live="polite"><strong id="count">0</strong><small id="countSub"></small></span></h2>
+            <select id="sort" aria-label="排序"><option value="match">专业匹配</option><option value="id">编号顺序</option></select>
+          </div>
+          <div class="catalog-list" id="list" tabindex="0" aria-label="筛选结果"></div>
+          <div class="catalog-foot"><a href="#filters">调整筛选</a><button id="showTop" type="button">回到列表顶部 ↑</button></div>
+        </section>
+        <section class="detail" id="detail" aria-label="项目档案"></section>
+      </div>
+    </main>
+    <!-- include:planner -->
+    <!-- include:guide -->
+  </div>
+  <footer class="footer frame"><strong>STEMHUB</strong><span>融合教育创新中心</span><span class="foot-end">PRIME X LAB</span></footer>
+  <dialog id="lightbox" class="lightbox" aria-label="项目参考图"><button id="closeImage" type="button">关闭 ×</button><img id="fullImage" alt="项目参考效果图"></dialog>
+</body>
+</html>

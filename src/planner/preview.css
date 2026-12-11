@@ -1,0 +1,47 @@
+#planPreview {
+  --plan-ink: #242d29;
+  --plan-rule: #d6d8ce;
+  --plan-fill: #f4f4ee;
+  color: var(--plan-ink);
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.75;
+}
+#planPreview .preview-head {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: 24px;
+}
+#planPreview .preview-head img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+#planPreview .preview-head h2 { font-size: clamp(21px, 2.4vw, 30px); line-height: 1.35; margin: 6px 0 10px; }
+#planPreview .preview-head .chip { margin-right: 5px; }
+#planPreview p { margin: .5em 0; }
+#planPreview .profile-strip, #planPreview .summarybox {
+  padding: 14px 18px;
+  background: var(--plan-fill);
+  border-left: 3px solid #4f685a;
+}
+#planPreview .warning { margin-top: 14px; padding: 12px 16px; border-left: 3px solid #ac753c; background: #faf4e8; }
+#planPreview .section { margin-top: 30px; border-top: 1px solid var(--plan-rule); padding-top: 15px; }
+#planPreview .section h3 { margin: 0 0 12px; font-size: 19px; }
+#planPreview h4 { margin: .75em 0 .25em; font-size: 15px; }
+#planPreview .mini-box { padding: 8px 0; }
+#planPreview .mini-box + .mini-box { border-top: 1px solid var(--plan-rule); }
+#planPreview .mini-box p, #planPreview ul { margin: 4px 0 10px; }
+#planPreview .requirements { display: grid; gap: 0 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#planPreview .requirements .mini-box { border-top: 1px solid var(--plan-rule); }
+#planPreview .tbl { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+#planPreview .tbl th, #planPreview .tbl td { vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--plan-rule); }
+#planPreview .tbl th { background: var(--plan-fill); font-weight: 600; }
+#planPreview .plan-tbl th:first-child { width: 9%; }
+#planPreview .plan-tbl th:nth-child(2) { width: 19%; }
+#planPreview .plan-tbl th:last-child { width: 26%; }
+#planPreview .focus-title { font-weight: 650; }
+@media (max-width: 650px) {
+  #planPreview .preview-head { grid-template-columns: 1fr; }
+  #planPreview .preview-head img { max-height: 210px; }
+  #planPreview .requirements { grid-template-columns: 1fr; }
+  #planPreview .plan-tbl { min-width: 530px; }
+}

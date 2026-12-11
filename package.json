@@ -1,0 +1,13 @@
+{
+  "name": "stemhub-primexlab",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "STEMHUB 工程项目咨询工作台",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}
